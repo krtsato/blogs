@@ -44,13 +44,12 @@ jobs:
 
       - id: deploy
         name: Deploy
-        uses: cloudflare/pages-action@v1
+        uses: cloudflare/wrangler-action@v4
         with:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-          projectName: portal-v1
           workingDirectory: portal-v1
-          directory: build/client
-          branch: main
+          # Pin exactly: a bare "3" keeps the locked 3.55.0, which lacks the outputs for GitHub deployments.
+          wranglerVersion: 3.114.17
+          command: pages deploy build/client --project-name=portal-v1 --branch=main
           gitHubToken: ${{ secrets.GITHUB_TOKEN }}
-          wranglerVersion: 3
